@@ -51,13 +51,9 @@
         .reason-box { font-size: 13px; color: #475569; margin-top: 4px; margin-bottom: 12px; line-height: 1.65; padding: 8px 12px; border-radius: 0 4px 4px 0; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; background: #ffffff; }
         .badge { display: inline-block; padding: 2px 6px; border-radius: 3px; font-size: 11px; font-weight: bold; background: #2563eb; color: #fff; margin-right: 3px; margin-bottom: 2px; }
         .badge-red { background: #dc2626; color: #fff; }
-        .badge-blue { background: #2563eb; color: #fff; }
-        .badge-green { background: #16a34a; color: #fff; }
         .badge-purple { background: #7c3aed; color: #fff; }
-        .badge-teal { background: #0d9488; color: #fff; }
         .badge-amber { background: #d97706; color: #fff; }
         .badge-zigzag { background: #ea580c; color: #fff; }
-        .badge-gray { background: #64748b; color: #fff; }
 
         .streak-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
         @media (max-width: 720px) { .streak-grid { grid-template-columns: 1fr; } }
@@ -72,27 +68,18 @@
         .btn-group { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
         .btn-custom { border: none; padding: 7px 11px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; color: white; }
         .btn-copy { background: #0284c7; }
-        .btn-copy:hover { background: #0369a1; }
         .btn-omit { background: #7c3aed; }
-        .btn-omit:hover { background: #6d28d9; }
         .btn-zodiac { background: #d97706; }
-        .btn-zodiac:hover { background: #b45309; }
         .btn-tail { background: #0d9488; }
-        .btn-tail:hover { background: #0f766e; }
         .btn-home { background: #4f46e5; }
-        .btn-home:hover { background: #4338ca; }
         .btn-size { background: #db2777; }
-        .btn-size:hover { background: #be185d; }
         .btn-parity { background: #0891b2; }
-        .btn-parity:hover { background: #0e7490; }
 
         .sub-panel { display: none; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 15px; margin-top: 15px; text-align: left; }
         .panel-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #fef3c7; padding: 10px 12px; border-radius: 6px; margin-top: 10px; font-size: 12px; color: #78350f; }
         .panel-btns { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn-confirm-exclude { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; font-weight: bold; font-size: 12px; cursor: pointer; }
-        .btn-confirm-exclude:hover { background: #b91c1c; }
         .btn-clear-exclude { background: #e2e8f0; color: #334155; border: none; padding: 6px 10px; border-radius: 5px; font-weight: bold; font-size: 12px; cursor: pointer; }
-        .btn-clear-exclude:hover { background: #cbd5e1; }
 
         .omission-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 12px; }
         .zodiac-grid, .tail-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
@@ -103,7 +90,6 @@
             .quick-attr-grid { grid-template-columns: 1fr; }
         }
         .omit-cell { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 6px; text-align: center; cursor: pointer; transition: all 0.15s; user-select: none; }
-        .omit-cell:hover { border-color: #f59e0b; transform: translateY(-1px); }
         .omit-cell.excluded-item { background: #dc2626 !important; border-color: #991b1b !important; color: #ffffff !important; }
         .omit-cell.excluded-item .omit-count,
         .omit-cell.excluded-item .attr-sub { color: #fef2f2 !important; }
@@ -116,12 +102,14 @@
         .attr-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
         .zodiac-title { font-weight: bold; font-size: 14px; color: #1e293b; margin-top: 2px; }
 
-        .record-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; background: #ffffff; }
-        .record-table th, .record-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
-        .record-table th { background: #f1f5f9; color: #334155; font-weight: bold; }
-        .status-win { color: #16a34a; font-weight: bold; background: #dcfce7; padding: 2px 8px; border-radius: 4px; display: inline-block; }
-        .status-lose { color: #dc2626; font-weight: bold; background: #fee2e2; padding: 2px 8px; border-radius: 4px; display: inline-block; }
-        .status-wait { color: #d97706; font-weight: bold; background: #fef3c7; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+        /* 复盘中心：显示约10条以内不出现内部滚动条，超过10条才滑动 */
+        .record-scroll-wrap { overflow-x: auto; max-height: 1150px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 4px; }
+        .record-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; }
+        .record-table th, .record-table td { padding: 6px 8px; text-align: center; border-bottom: 1px solid #e2e8f0; vertical-align: middle; line-height: 1.4; }
+        .record-table th { background: #f1f5f9; color: #334155; font-weight: bold; position: sticky; top: 0; z-index: 5; }
+        .status-win { color: #16a34a; font-weight: bold; background: #dcfce7; padding: 2px 7px; border-radius: 4px; display: inline-block; }
+        .status-lose { color: #dc2626; font-weight: bold; background: #fee2e2; padding: 2px 7px; border-radius: 4px; display: inline-block; }
+        .status-wait { color: #d97706; font-weight: bold; background: #fef3c7; padding: 2px 7px; border-radius: 4px; display: inline-block; }
 
         .btn-container { margin-top: 20px; }
         button.action-btn { width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
@@ -148,7 +136,7 @@
     </div>
 
     <div class="input-panel">
-        <div style="font-size: 14px; font-weight: bold; color: #334155;">➕ 手动录入开奖数据（实时更新未开期数、连开递进加权、四维周期推演与自适应调权）</div>
+        <div style="font-size: 14px; font-weight: bold; color: #334155;">➕ 手动录入开奖数据（实时更新未开期数、连开递进加权、冷热偏置与四维周期推演）</div>
         <div class="input-row">
             <div>期号: <input type="text" id="in-period" placeholder="自动生成下一期" style="width: 95px;"></div>
             <div>平码(空格/逗号): <input type="text" id="in-normals" placeholder="例如: 31 49 30 22 43 24" style="width: 190px;"></div>
@@ -289,8 +277,8 @@
             <span>🎯 智能预测复盘与“中/不中”自适应优化中心</span>
             <button class="reset-data-btn" onclick="clearRecords()" style="background:#dc2626; padding:4px 8px; font-size:11px;">清空记录</button>
         </div>
-        <div style="font-size: 12px; color: #64748b; margin-bottom: 10px;">录入开奖后自动核对并调整四维周期权重：命中则对应维度提权（+15%）；不中则对应维度降权（-20%）。</div>
-        <div style="overflow-x: auto; max-height: 300px; overflow-y: auto;">
+        <div style="font-size: 12px; color: #64748b; margin-bottom: 10px;">完整保留历史预测复盘数据供分析；录入开奖后仅精确核对对应期数并锁定归档；最多可平铺展示约10条记录，超出10条才滑动。</div>
+        <div class="record-scroll-wrap">
             <table class="record-table">
                 <thead>
                     <tr>
@@ -324,7 +312,6 @@ var ZODIAC_MAP = {
 
 var ALL_ZODIACS = ["鼠", "牛", "虎", "兔", "龍", "蛇", "馬", "羊", "猴", "雞", "狗", "豬"];
 var HOME_ZODIACS = ["牛", "馬", "羊", "雞", "狗", "豬"];
-var WILD_ZODIACS = ["鼠", "虎", "兔", "龍", "蛇", "猴"];
 
 function isHomeZodiac(zodiac) { return HOME_ZODIACS.indexOf(zodiac) !== -1; }
 
@@ -549,13 +536,8 @@ var DEFAULT_DATA = [
     { period: "2026120", time: "2026-04-30 21:32:32", normals: [18, 24, 7, 23, 48, 20], special_num: 6 }
 ];
 
-var DIM_ADAPTIVE_MULTIPLIERS = {
-    "波色": 1.0,
-    "家野肖": 1.0,
-    "单双": 1.0,
-    "大小": 1.0
-};
-
+var DIM_ADAPTIVE_MULTIPLIERS = { "波色": 1.0, "家野肖": 1.0, "单双": 1.0, "大小": 1.0 };
+var COLD_BIAS_STATE = { active: false, extraCap: 0, coldBonus: 0 };
 var MANUAL_EXCLUDED = { nums: [], zodiacs: [], tails: [], homes: [], sizes: [], parities: [] };
 
 function getLatestUnopenedPeriod() {
@@ -604,16 +586,12 @@ function computeOmissionsFromHistory(dataList) {
 
 var HISTORY_DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
 try {
-    var stored = localStorage.getItem("MACAU_HISTORY_DATA_V22");
+    var stored = localStorage.getItem("MACAU_HISTORY_DATA_V24") || localStorage.getItem("MACAU_HISTORY_DATA_V23");
     if (stored) {
         var parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length >= DEFAULT_DATA.length && parseInt(parsed[0].period, 10) >= parseInt(DEFAULT_DATA[0].period, 10)) {
             HISTORY_DATA = parsed;
-        } else {
-            localStorage.setItem("MACAU_HISTORY_DATA_V22", JSON.stringify(HISTORY_DATA));
         }
-    } else {
-        localStorage.setItem("MACAU_HISTORY_DATA_V22", JSON.stringify(HISTORY_DATA));
     }
 } catch (e) {}
 
@@ -622,14 +600,23 @@ var OMISSION_DATA = computedOmit.numOmit;
 var ZODIAC_OMISSION_DATA = computedOmit.zodOmit;
 var TAIL_OMISSION_DATA = computedOmit.tailOmit;
 
+// 完整保留历史预测复盘数据供分析
 var PREDICT_RECORDS = [];
 try {
-    var storedRec = localStorage.getItem("MACAU_PREDICT_RECORDS_V22");
+    var storedRec = localStorage.getItem("MACAU_PREDICT_RECORDS_V24") || localStorage.getItem("MACAU_PREDICT_RECORDS_V23");
     if (storedRec) {
         var parsedRec = JSON.parse(storedRec);
         if (Array.isArray(parsedRec)) PREDICT_RECORDS = parsedRec;
     }
 } catch (e) { PREDICT_RECORDS = []; }
+
+try {
+    var storedCold = localStorage.getItem("MACAU_COLD_BIAS_V24") || localStorage.getItem("MACAU_COLD_BIAS_V23");
+    if (storedCold) {
+        var parsedCold = JSON.parse(storedCold);
+        if (parsedCold && typeof parsedCold.active === "boolean") COLD_BIAS_STATE = parsedCold;
+    }
+} catch (e) {}
 
 function getOmissionReferenceLists() {
     var numList = [];
@@ -744,92 +731,54 @@ function runDimensionCyclePrediction(getterFn, dimName, candidates) {
     if (!HISTORY_DATA || HISTORY_DATA.length < 4) {
         return { active: false, next: null, mode: "无触发", desc: dimName + "历史期数不足，暂无周期触发" };
     }
-
     var winLen = Math.min(HISTORY_DATA.length, 10);
     var chrono = [];
     for (var i = winLen - 1; i >= 0; i--) {
         chrono.push(getterFn(HISTORY_DATA[i].special_num));
     }
-
     var len = chrono.length;
     var last = chrono[len - 1];
     var prev1 = chrono[len - 2];
     var prev2 = chrono[len - 3];
 
     if (len >= 4 && chrono[len - 1] === chrono[len - 3]) {
-        return {
-            active: true,
-            next: prev1,
-            mode: "2期周期/隔期回跳",
-            desc: dimName + "呈隔期周期推演（" + chrono.slice(-4).join("→") + "），周期下一位推演【" + prev1 + "】"
-        };
+        return { active: true, next: prev1, mode: "2期周期/隔期回跳", desc: dimName + "呈隔期周期推演（" + chrono.slice(-4).join("→") + "），周期下一位推演【" + prev1 + "】" };
     }
-
     if (len >= 4 && prev2 !== prev1 && prev1 !== last && prev2 !== last) {
         var cycleTarget = null;
         for (var p = len - 4; p >= 0; p--) {
-            if (chrono[p] === prev2 && p + 2 < len) {
-                cycleTarget = chrono[p + 2];
-                break;
-            }
+            if (chrono[p] === prev2 && p + 2 < len) { cycleTarget = chrono[p + 2]; break; }
         }
         if (!cycleTarget) {
             var rem = candidates.filter(function(c) { return c !== last && c !== prev1; });
             cycleTarget = rem.length > 0 ? rem[0] : prev2;
         }
-        return {
-            active: true,
-            next: cycleTarget,
-            mode: "三态周期轮动",
-            desc: dimName + "出现三态周期推演（近3期 " + [prev2, prev1, last].join("→") + "），周期下一拍推演【" + cycleTarget + "】"
-        };
+        return { active: true, next: cycleTarget, mode: "三态周期轮动", desc: dimName + "出现三态周期推演（近3期 " + [prev2, prev1, last].join("→") + "），周期下一拍推演【" + cycleTarget + "】" };
     }
-
     var runs = [];
     for (var r = 0; r < len; r++) {
-        if (runs.length === 0 || runs[runs.length - 1].val !== chrono[r]) {
-            runs.push({ val: chrono[r], cnt: 1 });
-        } else {
-            runs[runs.length - 1].cnt++;
-        }
+        if (runs.length === 0 || runs[runs.length - 1].val !== chrono[r]) runs.push({ val: chrono[r], cnt: 1 });
+        else runs[runs.length - 1].cnt++;
     }
-
     if (runs.length >= 2) {
         var rLast = runs[runs.length - 1];
         var rPrev = runs[runs.length - 2];
         if (rPrev.cnt >= 2 && rLast.cnt === 1) {
-            return {
-                active: true,
-                next: rLast.val,
-                mode: "双连跳接力",
-                desc: dimName + "出现双连跳接力（" + rPrev.val + "×" + rPrev.cnt + " → " + rLast.val + "），周期推演【" + rLast.val + "】"
-            };
+            return { active: true, next: rLast.val, mode: "双连跳接力", desc: dimName + "出现双连跳接力（" + rPrev.val + "×" + rPrev.cnt + " → " + rLast.val + "），周期推演【" + rLast.val + "】" };
         }
         if (rLast.cnt === 2) {
             var nextAfterDouble = candidates.filter(function(c) { return c !== rLast.val; })[0] || rLast.val;
-            return {
-                active: true,
-                next: nextAfterDouble,
-                mode: "双连跳变",
-                desc: dimName + "刚成双（" + rLast.val + rLast.val + "），周期推演跳向【" + nextAfterDouble + "】"
-            };
+            return { active: true, next: nextAfterDouble, mode: "双连跳变", desc: dimName + "刚成双（" + rLast.val + rLast.val + "），周期推演跳向【" + nextAfterDouble + "】" };
         }
     }
-
     var switches = 0;
     for (var s = 1; s < len; s++) {
         if (chrono[s] !== chrono[s - 1]) switches++;
     }
     if (switches >= 2) {
         var fallbackNext = candidates.filter(function(c) { return c !== last; })[0] || last;
-        return {
-            active: true,
-            next: fallbackNext,
-            mode: "活跃跳变推演",
-            desc: dimName + "近期处于活跃跳变（" + chrono.slice(-5).join("→") + "），周期推演【" + fallbackNext + "】"
-        };
+        return { active: true, next: fallbackNext, mode: "活跃跳变推演", desc: dimName + "近期处于活跃跳变（" + chrono.slice(-5).join("→") + "），周期推演【" + fallbackNext + "】" };
     }
-
     return { active: false, next: null, mode: "常规", desc: dimName + "走势平稳（" + chrono.slice(-4).join("→") + "）" };
 }
 
@@ -846,9 +795,7 @@ function renderPanels() {
     var refs = getOmissionReferenceLists();
     var summaryHtml = getExcludeSummaryText();
     var statusEls = document.querySelectorAll(".exclude-status-text");
-    for (var k = 0; k < statusEls.length; k++) {
-        statusEls[k].innerHTML = summaryHtml;
-    }
+    for (var k = 0; k < statusEls.length; k++) statusEls[k].innerHTML = summaryHtml;
 
     var grid = document.getElementById("omission-grid");
     if (grid) {
@@ -982,14 +929,10 @@ function generateReviewAnalysis(rec, actualSpec) {
     var actualSize = actualSpec >= 25 ? "大" : "小";
     var actualParity = actualSpec % 2 === 0 ? "雙" : "單";
     var actualHome = isHomeZodiac(actualZod) ? "家肖" : "野肖";
+    var omitAtDraw = OMISSION_DATA[actualSpec] || 0;
+    var isColdHit = omitAtDraw >= 10;
 
-    var dimMap = {
-        "波色": actualColor,
-        "家野肖": actualHome,
-        "单双": actualParity,
-        "大小": actualSize
-    };
-
+    var dimMap = { "波色": actualColor, "家野肖": actualHome, "单双": actualParity, "大小": actualSize };
     var triggeredDims = rec.triggeredDims || {};
     var matchedDims = [];
     var missedDims = [];
@@ -1006,40 +949,77 @@ function generateReviewAnalysis(rec, actualSpec) {
         }
     }
 
-    var adjSummary = "当前四维倍率：波色 " + DIM_ADAPTIVE_MULTIPLIERS["波色"] +
+    if (isColdHit) {
+        COLD_BIAS_STATE.active = true;
+        COLD_BIAS_STATE.extraCap = 12;
+        COLD_BIAS_STATE.coldBonus = 18;
+    } else {
+        COLD_BIAS_STATE.active = false;
+        COLD_BIAS_STATE.extraCap = 0;
+        COLD_BIAS_STATE.coldBonus = 0;
+    }
+    localStorage.setItem("MACAU_COLD_BIAS_V24", JSON.stringify(COLD_BIAS_STATE));
+
+    var adjSummary = "波色 " + DIM_ADAPTIVE_MULTIPLIERS["波色"] +
         "x | 家野肖 " + DIM_ADAPTIVE_MULTIPLIERS["家野肖"] +
         "x | 单双 " + DIM_ADAPTIVE_MULTIPLIERS["单双"] +
         "x | 大小 " + DIM_ADAPTIVE_MULTIPLIERS["大小"] + "x";
 
+    var coldTip = isColdHit
+        ? "❄️ <b>偏冷码联动</b>：实际开出偏冷（遗漏 " + omitAtDraw + " 期），下一期已自动提升冷码/高遗漏加权（遗漏上限+12、冷码额外+18分）。"
+        : "☀️ <b>冷热常态</b>：实际开出属常规/偏热走势，下一期按常规冷热权重结合复盘执行。";
+
     if (isWin) {
         return "🟢 <b>【精准命中复盘】</b>：实际开出<b>" + actualSpec + "号 (" + actualZod + "/" + actualColor + "/" + actualSize + "/" + actualParity + ")</b> 落入号池。" +
                (matchedDims.length > 0 ? "<br>📈 <b>推演命中维度</b>：" + matchedDims.join("、") + "（已自动提权 +0.15x）。" : "") +
+               "<br>" + coldTip +
                "<br>🛡️ <b>自适应状态</b>：" + adjSummary;
     } else {
         var diffNum = Math.abs(rec.bestNum - actualSpec);
-        var reason = diffNum <= 3 ? "推荐一码与实际开出仅差 " + diffNum + " 位。" : "实际开出偏向冷码或走势突变。";
+        var reason = isColdHit ? "实际开出偏向冷码。" : (diffNum <= 3 ? "推荐一码与实际开出仅差 " + diffNum + " 位。" : "实际开出走势突变。");
         return "🔴 <b>【未中复盘与降权】</b>：实际开出<b>" + actualSpec + "号 (" + actualZod + "/" + actualColor + "/" + actualSize + "/" + actualParity + ")</b>。" + reason +
                (missedDims.length > 0 ? "<br>🛠️ <b>推演偏差维度</b>：" + missedDims.join("、") + "（已自动降权 -0.20x）。" : "") +
+               "<br>" + coldTip +
                "<br>🛡️ <b>自适应状态</b>：" + adjSummary;
     }
 }
 
+// 严格按期号精确匹配核对；已核对锁定（locked === true）或已有实际特码/结果的记录保留不覆盖
 function checkPredictRecords() {
     if (!PREDICT_RECORDS || PREDICT_RECORDS.length === 0) return;
-    for (var r = 0; r < PREDICT_RECORDS.length; r++) {
-        var rec = PREDICT_RECORDS[r];
-        for (var h = 0; h < HISTORY_DATA.length; h++) {
-            if (parseInt(HISTORY_DATA[h].period, 10) >= parseInt(rec.targetPeriod, 10)) {
-                var actualSpec = HISTORY_DATA[h].special_num;
-                rec.actualSpecial = actualSpec;
-                var isWin = (rec.bestNum === actualSpec || (rec.poolNums && rec.poolNums.indexOf(actualSpec) !== -1));
-                rec.result = isWin ? "中" : "不中";
-                rec.reviewText = generateReviewAnalysis(rec, actualSpec);
-                break;
-            }
+    var historyMap = {};
+    for (var h = 0; h < HISTORY_DATA.length; h++) {
+        var pStr = String(HISTORY_DATA[h].period).trim();
+        if (!historyMap.hasOwnProperty(pStr)) {
+            historyMap[pStr] = HISTORY_DATA[h].special_num;
         }
     }
-    localStorage.setItem("MACAU_PREDICT_RECORDS_V22", JSON.stringify(PREDICT_RECORDS));
+
+    var changed = false;
+    for (var r = 0; r < PREDICT_RECORDS.length; r++) {
+        var rec = PREDICT_RECORDS[r];
+        var hasResult = (rec.result === "中" || rec.result === "不中") && rec.actualSpecial !== undefined && rec.actualSpecial !== null;
+        if (rec.locked === true || hasResult) {
+            if (hasResult && rec.locked !== true) {
+                rec.locked = true;
+                changed = true;
+            }
+            continue;
+        }
+        var targetKey = String(rec.targetPeriod).trim();
+        if (historyMap.hasOwnProperty(targetKey)) {
+            var actualSpec = historyMap[targetKey];
+            rec.actualSpecial = actualSpec;
+            var isWin = (rec.bestNum === actualSpec || (rec.poolNums && rec.poolNums.indexOf(actualSpec) !== -1));
+            rec.result = isWin ? "中" : "不中";
+            rec.reviewText = generateReviewAnalysis(rec, actualSpec);
+            rec.locked = true;
+            changed = true;
+        }
+    }
+    if (changed) {
+        localStorage.setItem("MACAU_PREDICT_RECORDS_V24", JSON.stringify(PREDICT_RECORDS));
+    }
     renderPredictRecords();
 }
 
@@ -1056,16 +1036,16 @@ function renderPredictRecords() {
         var statusBadge = '<span class="status-wait">等待开奖</span>';
         if (item.result === "中") statusBadge = '<span class="status-win">🟢 中</span>';
         else if (item.result === "不中") statusBadge = '<span class="status-lose">🔴 不中</span>';
-        var specStr = item.actualSpecial !== undefined ? (item.actualSpecial < 10 ? "0" + item.actualSpecial : item.actualSpecial) : "待开奖";
-        var bestPad = item.bestNum < 10 ? "0" + item.bestNum : item.bestNum;
-        var reviewContent = item.reviewText ? item.reviewText : "<span style='color:#d97706;'>等待开奖录入后自动生成复盘...</span>";
+        var specStr = (item.actualSpecial !== undefined && item.actualSpecial !== null) ? (item.actualSpecial < 10 ? "0" + item.actualSpecial : "" + item.actualSpecial) : "待开奖";
+        var bestPad = item.bestNum < 10 ? "0" + item.bestNum : "" + item.bestNum;
+        var reviewContent = item.reviewText ? item.reviewText : "<span style='color:#d97706;'>等待第 " + item.targetPeriod + " 期开奖后自动锁定复盘...</span>";
         html += "<tr>" +
             "<td><b>第 " + item.targetPeriod + " 期</b></td>" +
             "<td><span class='badge " + getColorClass(item.bestNum) + "'>" + bestPad + "号(" + getZodiac(item.bestNum) + ")</span></td>" +
             "<td style='color:#64748b; font-size:11px;'>" + item.poolStr + "</td>" +
             "<td><b>" + specStr + "</b></td>" +
             "<td>" + statusBadge + "</td>" +
-            "<td style='text-align:left; font-size:12px; line-height:1.5;'>" + reviewContent + "</td>" +
+            "<td style='text-align:left; font-size:12px;'>" + reviewContent + "</td>" +
             "</tr>";
     }
     tbody.innerHTML = html;
@@ -1075,8 +1055,11 @@ function clearRecords() {
     if (confirm("确定要清空所有预测战绩与复盘记录吗？")) {
         PREDICT_RECORDS = [];
         DIM_ADAPTIVE_MULTIPLIERS = { "波色": 1.0, "家野肖": 1.0, "单双": 1.0, "大小": 1.0 };
-        localStorage.removeItem("MACAU_PREDICT_RECORDS_V22");
+        COLD_BIAS_STATE = { active: false, extraCap: 0, coldBonus: 0 };
+        localStorage.removeItem("MACAU_PREDICT_RECORDS_V24");
+        localStorage.removeItem("MACAU_COLD_BIAS_V24");
         renderPredictRecords();
+        doPredict();
     }
 }
 
@@ -1114,9 +1097,17 @@ function addNewDraw() {
         alert("格式错误：平码必须是6个数字，特码必须是1~49之间！");
         return;
     }
+
+    for (var idx = 0; idx < HISTORY_DATA.length; idx++) {
+        if (String(HISTORY_DATA[idx].period).trim() === pInput) {
+            alert("期号 " + pInput + " 已存在于历史记录中，请勿重复录入！");
+            return;
+        }
+    }
+
     var nowStr = new Date().toISOString().slice(0, 10) + " 21:35:00";
     HISTORY_DATA.unshift({ period: pInput, time: nowStr, normals: normalsArr, special_num: specialNum });
-    localStorage.setItem("MACAU_HISTORY_DATA_V22", JSON.stringify(HISTORY_DATA));
+    localStorage.setItem("MACAU_HISTORY_DATA_V24", JSON.stringify(HISTORY_DATA));
 
     var recomputed = computeOmissionsFromHistory(HISTORY_DATA);
     OMISSION_DATA = recomputed.numOmit;
@@ -1132,13 +1123,13 @@ function addNewDraw() {
     renderPanels();
     checkPredictRecords();
     doPredict();
-    alert("第 " + pInput + " 期开奖录入成功！未开期数、连开递进加权、四维周期推演与自适应倍率已更新！");
+    alert("第 " + pInput + " 期开奖录入成功！已精确核对该期，历史复盘数据完整保留。");
 }
 
 function resetDefaultData() {
-    if (confirm("确定要恢复默认历史数据吗？")) {
+    if (confirm("确定要恢复默认开奖历史数据吗？（不会清空您的预测复盘记录）")) {
         HISTORY_DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
-        localStorage.setItem("MACAU_HISTORY_DATA_V22", JSON.stringify(HISTORY_DATA));
+        localStorage.setItem("MACAU_HISTORY_DATA_V24", JSON.stringify(HISTORY_DATA));
         var recomputed = computeOmissionsFromHistory(HISTORY_DATA);
         OMISSION_DATA = recomputed.numOmit;
         ZODIAC_OMISSION_DATA = recomputed.zodOmit;
@@ -1255,28 +1246,26 @@ function getStreakAndHistoryMax(getterFn) {
     return { current: currentStreak, maxHist: maxHist, currentVal: baseVal };
 }
 
-function calcProgressiveStreakWeight(currentStreak, maxHist, basePts, stepPts) {
+function calcProgressiveStreakWeight(currentStreak, maxHist) {
     if (!maxHist || maxHist < 2) return 0;
     if (!currentStreak || currentStreak < 2) return 0;
     if (currentStreak > maxHist) return 5;
-
     var effectiveStreak = Math.min(currentStreak, maxHist);
-    var extraSteps = effectiveStreak - 2;
-    return basePts + extraSteps * stepPts;
+    return 75 + (effectiveStreak - 2) * 13;
 }
 
 function formatStreakCard(label, st, pts) {
     var statusTag = "";
     if (st.current < 2) {
-        statusTag = '<span>当前 1 期（无连开，0分）</span>';
+        statusTag = '<span>当前 1 期（无连开，按常规分析结合复盘）</span>';
     } else if (st.maxHist < 2) {
         statusTag = '<span>历史最多仅 1 期（不参与连开加权）</span>';
     } else if (st.current > st.maxHist) {
         statusTag = '<span class="streak-cap-warn">⚠️ 超历史连开极值（保护分 +' + pts + '分）</span>';
     } else if (st.current === st.maxHist) {
-        statusTag = '<span class="streak-cap-warn">🔒 触及历史最多连开上限（加权 <span class="streak-pts">+' + pts + '分</span>）</span>';
+        statusTag = '<span class="streak-cap-warn">🔒 触及历史最多连开上限（高权 <span class="streak-pts">+' + pts + '分</span>）</span>';
     } else {
-        statusTag = '<span class="streak-cap-ok">✅ 连开未超历史极值（递进加权 <span class="streak-pts">+' + pts + '分</span>）</span>';
+        statusTag = '<span class="streak-cap-ok">🔥 连开≥2期优先加权（递进 <span class="streak-pts">+' + pts + '分</span>）</span>';
     }
     return '<div class="streak-item">' +
         '<div><b>' + label + '</b>（当前：<b>' + st.currentVal + '</b>）</div>' +
@@ -1304,26 +1293,32 @@ function doPredict() {
 
         var diagonalAnalysis = analyzeDiagonalTrend();
 
+        var hasAnyStreak2Plus = (
+            colorStats.current >= 2 || zodiacStats.current >= 2 ||
+            parityStats.current >= 2 || sizeStats.current >= 2 ||
+            tenStats.current >= 2 || unitStats.current >= 2
+        );
+
         var wColor  = (colorCycle.active  ? 70 : 0) * DIM_ADAPTIVE_MULTIPLIERS["波色"];
         var wZodiac = (homeCycle.active   ? 70 : 0) * DIM_ADAPTIVE_MULTIPLIERS["家野肖"];
         var wParity = (parityCycle.active ? 65 : 0) * DIM_ADAPTIVE_MULTIPLIERS["单双"];
         var wSize   = (sizeCycle.active   ? 65 : 0) * DIM_ADAPTIVE_MULTIPLIERS["大小"];
 
-        var streakColor  = +(calcProgressiveStreakWeight(colorStats.current,  colorStats.maxHist,  20, 8) * DIM_ADAPTIVE_MULTIPLIERS["波色"]).toFixed(1);
-        var streakZodiac = +(calcProgressiveStreakWeight(zodiacStats.current, zodiacStats.maxHist, 20, 8) * DIM_ADAPTIVE_MULTIPLIERS["家野肖"]).toFixed(1);
-        var streakParity = +(calcProgressiveStreakWeight(parityStats.current, parityStats.maxHist, 20, 8) * DIM_ADAPTIVE_MULTIPLIERS["单双"]).toFixed(1);
-        var streakSize   = +(calcProgressiveStreakWeight(sizeStats.current,   sizeStats.maxHist,   20, 8) * DIM_ADAPTIVE_MULTIPLIERS["大小"]).toFixed(1);
-        var streakTen    = calcProgressiveStreakWeight(tenStats.current,  tenStats.maxHist,  20, 8);
-        var streakUnit   = calcProgressiveStreakWeight(unitStats.current, unitStats.maxHist, 20, 8);
+        var streakColor  = +(calcProgressiveStreakWeight(colorStats.current,  colorStats.maxHist)  * DIM_ADAPTIVE_MULTIPLIERS["波色"]).toFixed(1);
+        var streakZodiac = +(calcProgressiveStreakWeight(zodiacStats.current, zodiacStats.maxHist) * DIM_ADAPTIVE_MULTIPLIERS["家野肖"]).toFixed(1);
+        var streakParity = +(calcProgressiveStreakWeight(parityStats.current, parityStats.maxHist) * DIM_ADAPTIVE_MULTIPLIERS["单双"]).toFixed(1);
+        var streakSize   = +(calcProgressiveStreakWeight(sizeStats.current,   sizeStats.maxHist)   * DIM_ADAPTIVE_MULTIPLIERS["大小"]).toFixed(1);
+        var streakTen    = calcProgressiveStreakWeight(tenStats.current,  tenStats.maxHist);
+        var streakUnit   = calcProgressiveStreakWeight(unitStats.current, unitStats.maxHist);
 
         var wDiagonal = diagonalAnalysis.active ? 50 : 0;
+        var omitCap = 20 + (COLD_BIAS_STATE.active ? COLD_BIAS_STATE.extraCap : 0);
 
         var excludedMap = getEffectiveExcludedNums();
 
         var pool = [];
         for (var i = 1; i <= 49; i++) {
             if (excludedMap[i]) continue;
-
             var score = 0;
             var iParity = i % 2 === 0 ? "雙" : "單";
             var iSize = i >= 25 ? "大" : "小";
@@ -1347,12 +1342,16 @@ function doPredict() {
             if (diagonalAnalysis.active && i === diagonalAnalysis.target) score += wDiagonal;
 
             var omitVal = OMISSION_DATA[i] || 0;
-            score += Math.min(20, Math.floor(omitVal / 3));
+            score += Math.min(omitCap, Math.floor(omitVal / 3));
+
+            if (COLD_BIAS_STATE.active && omitVal >= 12) {
+                score += COLD_BIAS_STATE.coldBonus;
+            }
 
             pool.push({ num: i, anim: getZodiac(i), omit: omitVal, score: score });
         }
 
-        pool.sort(function(a, b) { return b.score !== a.score ? b.score - a.score : a.omit - b.omit; });
+        pool.sort(function(a, b) { return b.score !== a.score ? b.score - a.score : b.omit - a.omit; });
         var topPool = pool.slice(0, 8);
 
         var triggeredDims = {};
@@ -1379,9 +1378,17 @@ function doPredict() {
             formatStreakCard("尾数连开", unitStats, streakUnit) +
             '</div>';
 
+        var modeBadgeText = hasAnyStreak2Plus
+            ? "连开≥2期：连开递进加权优先（75分起/每多1期+13分，高于常规分析）"
+            : "当前无连开≥2期：按常规四维/斜线/遗漏分析结合复盘加权";
+
+        var coldModeText = COLD_BIAS_STATE.active
+            ? "❄️ 已启用偏冷门加权（遗漏上限 " + omitCap + " 分，遗漏≥12期额外 +" + COLD_BIAS_STATE.coldBonus + " 分）"
+            : "☀️ 常规冷热权重（遗漏上限 " + omitCap + " 分）";
+
         var analysisHtml =
-            '• <b>🔥 历史连开最多期与递进加权分析：</b> <span class="badge badge-red">2期起 20分｜每多1期 +8分｜受历史极值约束</span>' +
-            '<div class="reason-box">💡 <b>各维度当前连开 vs 历史最多连开：</b>' + streakGridHtml + '</div>' +
+            '• <b>🔥 历史连开最多期与递进加权分析：</b> <span class="badge badge-red">' + modeBadgeText + '</span>' +
+            '<div class="reason-box">💡 <b>冷热与连开状态：</b>' + coldModeText + '<br><b>各维度当前连开 vs 历史最多连开：</b>' + streakGridHtml + '</div>' +
 
             '• <b>手动排除条件：</b> <span class="badge badge-amber">号码[' + exParts.numStr + '] | 生肖[' + exParts.zodStr + '] | 尾数[' + exParts.tailStr + '] | 家野肖[' + exParts.homeStr + '] | 大小[' + exParts.sizeStr + '] | 单双[' + exParts.parityStr + ']</span>' +
             '<div class="reason-box">💡 <b>手动控制说明：</b>展开下方任意快捷排除面板即可直接点选变红排除，并点击“确定排除并预测”。</div>' +
@@ -1412,8 +1419,14 @@ function doPredict() {
 
             var existIndex = -1;
             for (var r = 0; r < PREDICT_RECORDS.length; r++) {
-                if (PREDICT_RECORDS[r].targetPeriod === nextPeriod) { existIndex = r; break; }
+                if (String(PREDICT_RECORDS[r].targetPeriod).trim() === String(nextPeriod).trim()) { existIndex = r; break; }
             }
+
+            if (existIndex !== -1 && (PREDICT_RECORDS[existIndex].locked === true || PREDICT_RECORDS[existIndex].result === "中" || PREDICT_RECORDS[existIndex].result === "不中")) {
+                checkPredictRecords();
+                return;
+            }
+
             var recordItem = {
                 targetPeriod: nextPeriod,
                 bestNum: best.num,
@@ -1421,12 +1434,13 @@ function doPredict() {
                 poolStr: poolStrs.join('、'),
                 triggeredDims: triggeredDims,
                 result: "等待开奖",
-                reviewText: ""
+                reviewText: "",
+                locked: false
             };
             if (existIndex !== -1) PREDICT_RECORDS[existIndex] = recordItem;
             else PREDICT_RECORDS.unshift(recordItem);
 
-            localStorage.setItem("MACAU_PREDICT_RECORDS_V22", JSON.stringify(PREDICT_RECORDS));
+            localStorage.setItem("MACAU_PREDICT_RECORDS_V24", JSON.stringify(PREDICT_RECORDS));
             checkPredictRecords();
         }
     } catch(err) { console.log(err); }
